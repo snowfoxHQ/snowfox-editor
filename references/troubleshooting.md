@@ -58,13 +58,13 @@ python scripts/typeset_check.py --fix 稿件.html
 
 ```html
 <!-- ❌ 缺边框 -->
-<section style="background:#F0F9F2;padding:18px 20px;">…</section>
+<section style="background:#F0F9F2;padding:18px 16px;">…</section>
 
 <!-- ❌ 只有上边线，同样算缺 -->
 <section style="background:#F0F9F2;border-top:1px solid #E3E8EF;">…</section>
 
 <!-- ✅ 内容级 1px -->
-<section style="background:#F0F9F2;border:1px solid #E3E8EF;border-radius:12px;box-shadow:0 2px 10px rgba(31,45,61,0.08);padding:18px 20px;">…</section>
+<section style="background:#F0F9F2;border:1px solid #E3E8EF;border-radius:12px;box-shadow:0 2px 10px rgba(31,45,61,0.08);padding:18px 16px;">…</section>
 ```
 
 **合法例外**（报这几处就是脚本 bug，不是稿子问题）：
