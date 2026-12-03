@@ -35,15 +35,14 @@
 <!-- ###################### 固定骨架 ###################### -->
 
 <!-- 【固定】底板：全篇最外层容器。⛔ 唯一不加边框的底色 -->
-<!-- ⛔ 灰底铺到与底部广告同宽 + 悬浮卡贴边（2026-12-02 定版 v2.5.7）：
-     底板 margin 左右 -16px 冲出微信正文容器留白，灰底拉到接近屏幕物理边缘，与下方广告同宽；
-     底板左右 padding 仅 5px——悬浮卡向左右拉伸，与灰底边缘只留 5px 缝。
-     卡片内部左右 padding 仍 16px（文字缩进），圆角/阴影/竖向间距不变。 -->
-<section style="background: #F2F3F5;margin: 0 -16px;padding: 18px 5px;">
+<!-- ⛔ 对称铺底（2026-12-02 定版）：回到 2.5.6 做法——底板不冲出微信正文容器，
+     左右留白交给系统，因此左右始终对称（负 margin / vw / calc 都会造成左右失衡，已弃用）。
+     底板左右 padding 12px = 悬浮卡与灰底的间距；卡片内部左右 padding 12px = 文字缩进。 -->
+<section style="background: #F2F3F5;padding: 18px 12px;">
 
   <!-- 【固定】报头：2px 绿边 = 封面级，含署名 -->
   <!-- ⛔ 报头第一行 = 公众号名 + 分隔点 + 分类板块名，⛔ 不放文章标题（2026-10-13 定版） -->
-  <section style="background: #F0F9F2;border: 2px solid #09B83E;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 24px 16px;text-align: center;margin-bottom: 16px;">
+  <section style="background: #F0F9F2;border: 2px solid #09B83E;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 24px 12px;text-align: center;margin-bottom: 16px;">
     <p style="margin: 0 0 12px 0;font-size: 12px;color: #7C8798;letter-spacing: 2px;">独立印象馆 · 单篇深读</p>
     <p style="margin: 0 0 12px 0;font-size: 20px;font-weight: 600;color: #046B27;line-height: 1.5;letter-spacing: 0.5px;">“标题简写，带中文双引号”</p>
     <p style="margin: 0 0 12px 0;font-size: 13px;color: #7C8798;letter-spacing: 0.5px;">2026 年 10 月 13 日 · 周二</p>
@@ -51,7 +50,7 @@
   </section>
 
   <!-- 【固定】导语：⛔ 蓝色正文，本号独有写法。⛔ 本块刻意无边框（底色本身已足够分隔） -->
-  <section style="background: #F4F8FC;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 18px 16px;margin-bottom: 16px;">
+  <section style="background: #F4F8FC;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 18px 12px;margin-bottom: 16px;">
     <p style="margin: 0 0 10px 0;font-size: 14px;font-weight: 600;color: #2B77BF;letter-spacing: 0.5px;">导读</p>
     <p style="margin: 0;font-size: 16px;line-height: 1.75;color: #2B77BF;letter-spacing: 0.5px;">用一段话交代全文核心判断，读者读完能复述出这句话。</p>
   </section>
@@ -62,56 +61,56 @@
 
   <!-- 【弹性】胶囊栏目标：每组 3-4 张卡配一个 -->
   <section style="margin: 0 0 8px 0;">
-    <section style="display: inline-block;background: #FFFFFF;border: 1px solid #E3E8EF;border-radius: 20px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 8px 16px;">
+    <section style="display: inline-block;background: #FFFFFF;border: 1px solid #E3E8EF;border-radius: 20px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 8px 12px;">
       <p style="margin: 0;font-size: 15px;font-weight: 600;color: #046B27;letter-spacing: 1px;"><span style="color: #09B83E;">01</span> · 分组标题</p>
     </section>
   </section>
 
   <!-- 【弹性】白卡：论述主体（最常用的一张） -->
-  <section style="background: #FFFFFF;border: 1px solid #E3E8EF;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 18px 16px;margin-bottom: 16px;">
+  <section style="background: #FFFFFF;border: 1px solid #E3E8EF;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 18px 12px;margin-bottom: 16px;">
     <p style="margin: 0 0 8px 0;font-size: 17px;font-weight: 600;color: #2B77BF;line-height: 1.6;letter-spacing: 0.5px;">小节标题</p>
     <p style="margin: 0;font-size: 16px;line-height: 1.75;color: #3F3F3F;letter-spacing: 0.5px;">正文内容，关键处用<strong style="font-weight: 500;">中灰加粗</strong>标记。这里是占位示意文字，用于说明一张卡片的实际承载量约 120-200 字。真实使用时替换为具体论述、案例或数据支撑，不要保留这段说明。</p>
   </section>
 
   <!-- 【弹性】白卡：第二张（同上，复制即可） -->
-  <section style="background: #FFFFFF;border: 1px solid #E3E8EF;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 18px 16px;margin-bottom: 16px;">
+  <section style="background: #FFFFFF;border: 1px solid #E3E8EF;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 18px 12px;margin-bottom: 16px;">
     <p style="margin: 0 0 8px 0;font-size: 17px;font-weight: 600;color: #2B77BF;line-height: 1.6;letter-spacing: 0.5px;">小节标题</p>
     <p style="margin: 0;font-size: 16px;line-height: 1.75;color: #3F3F3F;letter-spacing: 0.5px;">正文内容，关键处用<strong style="font-weight: 500;">中灰加粗</strong>标记。这里是占位示意文字，用于说明一张卡片的实际承载量约 120-200 字。真实使用时替换为具体论述、案例或数据支撑，不要保留这段说明。</p>
   </section>
 
   <!-- 【弹性】绿卡：分层说明（标题 + 一句话职能 + 具体说明） -->
-  <section style="margin-bottom: 16px;background: #F0F9F2;border: 1px solid #E3E8EF;border-left: 4px solid #09B83E;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 18px 16px;">
+  <section style="margin-bottom: 16px;background: #F0F9F2;border: 1px solid #E3E8EF;border-left: 4px solid #09B83E;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 18px 12px;">
     <p style="margin: 0 0 8px 0;font-size: 16px;font-weight: 600;color: #046B27;letter-spacing: 0.5px;">层名称</p>
     <p style="margin: 0 0 12px 0;font-size: 12px;color: #7C8798;letter-spacing: 0.5px;">一句话职能说明</p>
     <p style="margin: 0;font-size: 16px;line-height: 1.75;color: #3F3F3F;letter-spacing: 0.5px;">正文内容，关键处用<strong style="font-weight: 500;">中灰加粗</strong>标记。这里是占位示意文字，用于说明一张卡片的实际承载量约 120-200 字。真实使用时替换为具体论述、案例或数据支撑，不要保留这段说明。</p>
   </section>
 
   <!-- 【弹性】蓝卡：规格 / 参数 / 数据（浅蓝底） -->
-  <section style="margin-bottom: 16px;background: #F4F8FC;border: 1px solid #E3E8EF;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 18px 16px;">
+  <section style="margin-bottom: 16px;background: #F4F8FC;border: 1px solid #E3E8EF;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 18px 12px;">
     <p style="margin: 0 0 8px 0;font-size: 16px;font-weight: 600;color: #2B77BF;letter-spacing: 0.5px;">规格项</p>
     <p style="margin: 0;font-size: 14px;line-height: 1.75;color: #3F3F3F;letter-spacing: 0.5px;">参数、数据或对比结论。</p>
   </section>
 
   <!-- 【弹性】红卡：金句（⛔ 按红底配额用，用完就删） -->
-  <section style="margin-bottom: 16px;background: #FDF3F2;border: 1px solid #E3E8EF;border-left: 4px solid #D93F2B;padding: 18px 16px;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);">
+  <section style="margin-bottom: 16px;background: #FDF3F2;border: 1px solid #E3E8EF;border-left: 4px solid #D93F2B;padding: 18px 12px;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);">
     <p style="margin: 0;font-size: 16px;line-height: 1.75;color: #A8281A;letter-spacing: 0.5px;">把全文最有力的一句话放这里。</p>
   </section>
 
   <!-- 【弹性】第二个分组：字数够多就加，≤800 字可整组删掉 -->
   <section style="margin: 0 0 8px 0;">
-    <section style="display: inline-block;background: #FFFFFF;border: 1px solid #E3E8EF;border-radius: 20px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 8px 16px;">
+    <section style="display: inline-block;background: #FFFFFF;border: 1px solid #E3E8EF;border-radius: 20px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 8px 12px;">
       <p style="margin: 0;font-size: 15px;font-weight: 600;color: #046B27;letter-spacing: 1px;"><span style="color: #09B83E;">02</span> · 第二组标题</p>
     </section>
   </section>
 
   <!-- 【弹性】白卡 -->
-  <section style="background: #FFFFFF;border: 1px solid #E3E8EF;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 18px 16px;margin-bottom: 16px;">
+  <section style="background: #FFFFFF;border: 1px solid #E3E8EF;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 18px 12px;margin-bottom: 16px;">
     <p style="margin: 0 0 8px 0;font-size: 17px;font-weight: 600;color: #2B77BF;line-height: 1.6;letter-spacing: 0.5px;">小节标题</p>
     <p style="margin: 0;font-size: 16px;line-height: 1.75;color: #3F3F3F;letter-spacing: 0.5px;">正文内容，关键处用<strong style="font-weight: 500;">中灰加粗</strong>标记。这里是占位示意文字，用于说明一张卡片的实际承载量约 120-200 字。真实使用时替换为具体论述、案例或数据支撑，不要保留这段说明。</p>
   </section>
 
   <!-- 【弹性】提醒卡：红底，按配额用（≤1000 字的稿子可删） -->
-  <section style="margin-bottom: 16px;background: #FDF3F2;border: 1px solid #E3E8EF;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 16px 16px;">
+  <section style="margin-bottom: 16px;background: #FDF3F2;border: 1px solid #E3E8EF;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 16px 12px;">
     <p style="margin: 0;font-size: 16px;line-height: 1.75;color: #A8281A;letter-spacing: 0.5px;"><strong style="font-weight: 500;">最值得注意：</strong>最容易误判的地方。</p>
   </section>
 
@@ -120,25 +119,25 @@
   <!-- ###################### 固定文末 ###################### -->
 
   <!-- 【固定】升华：绿底 18px 居中，文章收尾 -->
-  <section style="margin-bottom: 16px;background: #F0F9F2;border: 1px solid #E3E8EF;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 22px 16px;text-align: center;">
+  <section style="margin-bottom: 16px;background: #F0F9F2;border: 1px solid #E3E8EF;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 22px 12px;text-align: center;">
     <p style="margin: 0;font-size: 18px;line-height: 1.75;color: #046B27;letter-spacing: 0.5px;">收尾金句，<br/>独立成行居中。</p>
   </section>
 
   <!-- 【固定】事实来源：白底 1px 灰边 = 内容级。这是核对信息块，不是强调块 -->
   <!-- ⛔ 2026-10-13 真实翻车：此块曾因只有底色没有 border 而被用户退回 -->
-  <section style="margin-bottom: 16px;background: #FFFFFF;border: 1px solid #E3E8EF;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 18px 16px;">
+  <section style="margin-bottom: 16px;background: #FFFFFF;border: 1px solid #E3E8EF;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 18px 12px;">
     <p style="margin: 0 0 8px 0;font-size: 14px;font-weight: 600;color: #2B77BF;letter-spacing: 0.5px;">事实来源</p>
     <p style="margin: 0;font-size: 14px;line-height: 1.75;color: #3F3F3F;letter-spacing: 0.5px;">列出关键信息的出处与核对口径：媒体名、日期、原文链接，以及哪些数字是二手转述、哪些经过交叉验证。</p>
   </section>
 
   <!-- 【固定】开源仓库引流：⛔ 2px 绿边 = 封面级。真实翻车：曾因只有底色没有 border 被退回 -->
-  <section style="margin-bottom: 16px;background: #F0F9F2;border: 2px solid #09B83E;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 20px 16px;">
+  <section style="margin-bottom: 16px;background: #F0F9F2;border: 2px solid #09B83E;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 20px 12px;">
     <p style="margin: 0 0 8px 0;font-size: 17px;font-weight: 600;color: #046B27;letter-spacing: 1px;">作者GitHub开源仓库有好货</p>
     <p style="margin: 0;font-size: 15px;line-height: 1.75;color: #3F3F3F;letter-spacing: 0.5px;"><a href="https://mp.weixin.qq.com/s/ARTICLE_ID" target="_blank" rel="noopener" style="color: #046B27;text-decoration: none;">N 个项目 · 开源许可 · 点此查看</a></p>
   </section>
 
   <!-- 【固定】AI 对话引导：2px 绿边，全篇最后一块，每篇必带 -->
-  <section style="background: #F0F9F2;border: 2px solid #09B83E;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 20px 16px;">
+  <section style="background: #F0F9F2;border: 2px solid #09B83E;border-radius: 12px;box-shadow: 0 2px 10px rgba(31,45,61,0.08);padding: 20px 12px;">
     <p style="margin: 0 0 8px 0;font-size: 17px;font-weight: 600;color: #046B27;letter-spacing: 1px;">💬 AI 对话已开通</p>
     <p style="margin: 0;font-size: 15px;line-height: 1.75;color: #3F3F3F;letter-spacing: 0.5px;">本号已开通AI私信，可以讨论已发布文章和Harness规范内容！</p>
   </section>

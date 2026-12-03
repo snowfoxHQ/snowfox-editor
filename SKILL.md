@@ -56,7 +56,7 @@ python scripts/fixed_blocks_check.py 稿件.html # 按配置校验
 | 行距 | **1.75**，全篇统一 |
 | 段间距 | 22px margin-bottom，**无首行缩进** |
 | 字间距 | 0.5px（干货）/ 1px（长文），上限 2px |
-| 两端边距 | **底板 `margin: 0 -16px; padding: 18px 5px` + 卡片左右 16px**（v2.5.7）：负 margin 把灰底冲到与底部广告同宽；底板仅 5px 灰缝让悬浮卡贴边拉伸；卡片内部 16px 是文字缩进，不动 |
+| 两端边距 | **底板 `padding: 18px 12px`（对称，不冲出容器）+ 卡片左右 12px**：悬浮卡与灰底留 12px 间距，文字在卡片里缩进 12px。⛔ 不用负 margin / vw / calc——各机型微信正文留白不对称，冲出去会导致左右失衡 |
 | 正文色 | `#3F3F3F`，禁用 `rgba(0,0,0,0.9)` |
 | 封面 | 900×383（2.35:1），JPEG q92 |
 
@@ -76,7 +76,7 @@ python scripts/fixed_blocks_check.py 稿件.html # 按配置校验
 
 ## 六、悬浮样式与边框
 
-所有卡片：`border-radius:12px` + `box-shadow: 0 2px 10px rgba(31,45,61,0.08)` + 左右内边距 16px（文字缩进；上下按卡型 18/24/22px 不变）。
+所有卡片：`border-radius:12px` + `box-shadow: 0 2px 10px rgba(31,45,61,0.08)` + 左右内边距 12px（文字缩进；上下按卡型 18/24/22px 不变）。
 
 **铁律：有 `background` 的 section 必须有整圈 `border`。**
 
